@@ -37,7 +37,7 @@
 
 ```mermaid
 flowchart LR
-    A[Chrome 外掛<br/>抓取字幕 / 顯示雙語字幕] --> B[本機後端]
+    A[Chrome 外掛 抓取字幕 / 顯示雙語字幕] --> B[本機後端]
     B --> C[LLM<br/>翻譯與筆記整理]
     B --> D[語音辨識 Whisper<br/>無字幕時使用]
     B --> E[使用者資料<br/>程度與已學內容]
