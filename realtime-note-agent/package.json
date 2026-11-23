@@ -1,0 +1,27 @@
+{
+  "name": "realtime-note-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "即時翻譯筆記 Agent：擷取分頁音訊 → 語音轉文字 → 翻譯 → 筆記",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "fake-server": "node tools/fake-wlk-server/server.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/chrome": "^0.3.7",
+    "@types/node": "^26.6.6",
+    "@types/ws": "^8.18.2",
+    "eslint": "^10.14.0",
+    "fake-indexeddb": "^6.2.8",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0",
+    "ws": "^8.23.0"
+  }
+}

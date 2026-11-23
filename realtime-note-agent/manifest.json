@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "即時翻譯筆記 Agent（開發版）",
+  "version": "0.1.0",
+  "description": "擷取目前分頁的聲音，即時轉文字（Phase 0-b spike / 膠水層）",
+  "minimum_chrome_version": "116",
+  "permissions": ["tabCapture", "offscreen", "storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "http://localhost:11434/*",
+    "http://127.0.0.1:11434/*",
+    "http://localhost:8002/*",
+    "http://127.0.0.1:8002/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "即時翻譯筆記", "default_popup": "popup.html" }
+}

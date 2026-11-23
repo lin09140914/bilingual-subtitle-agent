@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>即時翻譯筆記</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --fg: #1f1f1f;
+        --muted: #5f6368;
+        --border: #dadce0;
+        --accent: #1a73e8;
+        --accent-fg: #ffffff;
+        --danger: #c5221f;
+        --warn-bg: #fef7e0;
+        --ok: #188038;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #202124;
+          --fg: #e8eaed;
+          --muted: #9aa0a6;
+          --border: #5f6368;
+          --accent: #8ab4f8;
+          --accent-fg: #202124;
+          --danger: #f28b82;
+          --warn-bg: #3c3320;
+          --ok: #81c995;
+        }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; width: 320px; padding: 16px; background: var(--bg); color: var(--fg); font: 14px/1.5 system-ui, 'Noto Sans TC', sans-serif; }
+      h1 { margin: 0 0 12px; font-size: 15px; }
+      fieldset { margin: 0 0 12px; padding: 0; border: 0; }
+      legend, label.field { display: block; margin-bottom: 4px; font-size: 12px; color: var(--muted); }
+      .mode { display: flex; gap: 8px; align-items: flex-start; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 6px; }
+      .mode input { margin-top: 3px; }
+      .mode.disabled { opacity: 0.55; }
+      .mode small { display: block; color: var(--muted); font-size: 12px; }
+      select { width: 100%; padding: 6px 8px; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 12px; }
+      button { width: 100%; padding: 9px; font: inherit; font-weight: 600; color: var(--accent-fg); background: var(--accent); border: 0; border-radius: 6px; cursor: pointer; }
+      button.stop { background: var(--danger); color: #fff; }
+      button:disabled { opacity: 0.5; cursor: default; }
+      label.check { display: flex; gap: 6px; align-items: center; margin: 0 0 12px; font-size: 13px; }
+      details#hist { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 8px; font-size: 13px; }
+      details#hist summary { cursor: pointer; color: var(--muted); }
+      #histBody { max-height: 260px; overflow-y: auto; margin-top: 6px; color: var(--muted); font-size: 12px; }
+      .hrow { padding: 6px 0; border-bottom: 1px solid var(--border); color: var(--fg); }
+      .htitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+      .hmeta { color: var(--muted); font-size: 11px; margin: 1px 0 4px; }
+      .hactions { display: flex; gap: 4px; flex-wrap: wrap; }
+      button.mini { width: auto; padding: 2px 8px; font-size: 11px; font-weight: 500; background: transparent; color: var(--accent); border: 1px solid var(--border); }
+      button.mini.danger { color: var(--danger); }
+      button.mini.wide { width: 100%; margin-top: 8px; padding: 4px; }
+      #msg { min-height: 20px; margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+      #msg.error { color: var(--danger); }
+      #msg.ok { color: var(--ok); }
+      #warn { margin: 0 0 12px; padding: 6px 8px; font-size: 12px; background: var(--warn-bg); border-radius: 6px; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <h1>即時翻譯筆記</h1>
+
+    <fieldset id="modes"><legend>模式</legend></fieldset>
+
+    <label class="field" for="source">影片語言</label>
+    <select id="source"></select>
+
+    <label class="field" for="target">翻譯成</label>
+    <select id="target"></select>
+
+    <label class="check"><input type="checkbox" id="subs" /> 在影片上顯示字幕</label>
+
+    <p id="warn" hidden></p>
+    <button id="go" type="button">開始</button>
+    <p id="msg" role="status"></p>
+
+    <details id="hist">
+      <summary>歷史紀錄 <span id="histCount"></span></summary>
+      <div id="histBody">讀取中…</div>
+    </details>
+
+    <script type="module" src="/src/popup/index.ts"></script>
+  </body>
+</html>

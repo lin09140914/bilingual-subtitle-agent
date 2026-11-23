@@ -1,0 +1,848 @@
+{
+ "_comment": "真實 WhisperLiveKit 0.2.26（faster-whisper/localagreement，small，CUDA）對 Windows SAPI 合成語音的回傳；已去除重複與 remaining_time_*。reference 為朗讀原文。",
+ "url": "ws://localhost:8000/asr?language=ja&mode=full",
+ "reference": "今日はシステム設計について話します。まずロードバランサーとは何かというと、たくさんのサーバーにリクエストを振り分ける装置のことです。次に、データベースが重くなったときは、キャッシュを使って負荷を減らします。それでも足りない場合は、データベースを分割して、複数のサーバーに分けて保存します。これをシャーディングと呼びます。",
+ "messages": [
+  {
+   "t": 0.0,
+   "status": "no_audio_detected",
+   "lines": [],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 0.38,
+   "status": "active_transcription",
+   "lines": [],
+   "buffer_transcription": "きょう"
+  },
+  {
+   "t": 0.42,
+   "status": "active_transcription",
+   "lines": [],
+   "buffer_transcription": "今日は"
+  },
+  {
+   "t": 0.53,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日は",
+     "start": "0:00:00.00",
+     "end": "0:00:00.34"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 0.7,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日は",
+     "start": "0:00:00.00",
+     "end": "0:00:00.34"
+    }
+   ],
+   "buffer_transcription": "しっ…"
+  },
+  {
+   "t": 0.81,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日は",
+     "start": "0:00:00.00",
+     "end": "0:00:00.34"
+    }
+   ],
+   "buffer_transcription": "システム"
+  },
+  {
+   "t": 0.98,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステム",
+     "start": "0:00:00.00",
+     "end": "0:00:00.78"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 1.2,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステム",
+     "start": "0:00:00.00",
+     "end": "0:00:00.78"
+    }
+   ],
+   "buffer_transcription": "セリフ"
+  },
+  {
+   "t": 1.38,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ",
+     "start": "0:00:00.00",
+     "end": "0:00:01.10"
+    }
+   ],
+   "buffer_transcription": "ット"
+  },
+  {
+   "t": 1.48,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ",
+     "start": "0:00:00.00",
+     "end": "0:00:01.10"
+    }
+   ],
+   "buffer_transcription": "計"
+  },
+  {
+   "t": 1.67,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計",
+     "start": "0:00:00.00",
+     "end": "0:00:01.36"
+    }
+   ],
+   "buffer_transcription": "に"
+  },
+  {
+   "t": 1.8,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計に",
+     "start": "0:00:00.00",
+     "end": "0:00:01.52"
+    }
+   ],
+   "buffer_transcription": "ついて"
+  },
+  {
+   "t": 2.01,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について",
+     "start": "0:00:00.00",
+     "end": "0:00:01.78"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 2.38,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について",
+     "start": "0:00:00.00",
+     "end": "0:00:01.78"
+    }
+   ],
+   "buffer_transcription": "話し"
+  },
+  {
+   "t": 2.56,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し",
+     "start": "0:00:00.00",
+     "end": "0:00:02.30"
+    }
+   ],
+   "buffer_transcription": "し"
+  },
+  {
+   "t": 2.73,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し",
+     "start": "0:00:00.00",
+     "end": "0:00:02.30"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 4.41,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し",
+     "start": "0:00:00.00",
+     "end": "0:00:02.30"
+    }
+   ],
+   "buffer_transcription": " まずロード"
+  },
+  {
+   "t": 4.62,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロード",
+     "start": "0:00:00.00",
+     "end": "0:00:04.16"
+    }
+   ],
+   "buffer_transcription": "バラ"
+  },
+  {
+   "t": 4.8,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバラ",
+     "start": "0:00:00.00",
+     "end": "0:00:04.44"
+    }
+   ],
+   "buffer_transcription": "ンス"
+  },
+  {
+   "t": 5.01,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバラン",
+     "start": "0:00:00.00",
+     "end": "0:00:04.50"
+    }
+   ],
+   "buffer_transcription": "サー"
+  },
+  {
+   "t": 5.28,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサー",
+     "start": "0:00:00.00",
+     "end": "0:00:04.84"
+    }
+   ],
+   "buffer_transcription": "とは"
+  },
+  {
+   "t": 5.48,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは",
+     "start": "0:00:00.00",
+     "end": "0:00:05.04"
+    }
+   ],
+   "buffer_transcription": "何"
+  },
+  {
+   "t": 5.76,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何",
+     "start": "0:00:00.00",
+     "end": "0:00:05.18"
+    }
+   ],
+   "buffer_transcription": "かと"
+  },
+  {
+   "t": 5.98,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何か",
+     "start": "0:00:00.00",
+     "end": "0:00:05.40"
+    }
+   ],
+   "buffer_transcription": "というと"
+  },
+  {
+   "t": 6.26,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというと",
+     "start": "0:00:00.00",
+     "end": "0:00:05.80"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 6.78,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというと",
+     "start": "0:00:00.00",
+     "end": "0:00:05.80"
+    }
+   ],
+   "buffer_transcription": "と、たくさん。"
+  },
+  {
+   "t": 7.05,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというと",
+     "start": "0:00:00.00",
+     "end": "0:00:05.80"
+    }
+   ],
+   "buffer_transcription": "たくさんの"
+  },
+  {
+   "t": 7.38,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんの",
+     "start": "0:00:00.00",
+     "end": "0:00:06.86"
+    }
+   ],
+   "buffer_transcription": "サービス"
+  },
+  {
+   "t": 7.67,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサ",
+     "start": "0:00:00.00",
+     "end": "0:00:07.00"
+    }
+   ],
+   "buffer_transcription": "ーバーに"
+  },
+  {
+   "t": 7.97,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーに",
+     "start": "0:00:00.00",
+     "end": "0:00:07.38"
+    }
+   ],
+   "buffer_transcription": "リクエスト"
+  },
+  {
+   "t": 8.31,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエスト",
+     "start": "0:00:00.00",
+     "end": "0:00:07.92"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 8.67,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエスト",
+     "start": "0:00:00.00",
+     "end": "0:00:07.92"
+    }
+   ],
+   "buffer_transcription": "を振り"
+  },
+  {
+   "t": 9.01,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り",
+     "start": "0:00:00.00",
+     "end": "0:00:08.28"
+    }
+   ],
+   "buffer_transcription": "分ける"
+  },
+  {
+   "t": 9.36,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける",
+     "start": "0:00:00.00",
+     "end": "0:00:08.60"
+    }
+   ],
+   "buffer_transcription": "装置"
+  },
+  {
+   "t": 9.75,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置",
+     "start": "0:00:00.00",
+     "end": "0:00:09.00"
+    }
+   ],
+   "buffer_transcription": "のこと"
+  },
+  {
+   "t": 10.2,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のこと",
+     "start": "0:00:00.00",
+     "end": "0:00:09.28"
+    }
+   ],
+   "buffer_transcription": "です。"
+  },
+  {
+   "t": 10.59,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。",
+     "start": "0:00:00.00",
+     "end": "0:00:09.56"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 11.97,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。",
+     "start": "0:00:00.00",
+     "end": "0:00:09.56"
+    }
+   ],
+   "buffer_transcription": "次に"
+  },
+  {
+   "t": 12.36,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次に",
+     "start": "0:00:00.00",
+     "end": "0:00:11.06"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 12.88,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次に",
+     "start": "0:00:00.00",
+     "end": "0:00:11.06"
+    }
+   ],
+   "buffer_transcription": "データベースが"
+  },
+  {
+   "t": 13.36,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが",
+     "start": "0:00:00.00",
+     "end": "0:00:12.36"
+    }
+   ],
+   "buffer_transcription": "重くなっ"
+  },
+  {
+   "t": 13.88,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くな",
+     "start": "0:00:00.00",
+     "end": "0:00:12.84"
+    }
+   ],
+   "buffer_transcription": "った時は"
+  },
+  {
+   "t": 14.36,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時は",
+     "start": "0:00:00.00",
+     "end": "0:00:13.40"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 15.41,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時は",
+     "start": "0:00:00.00",
+     "end": "0:00:13.40"
+    }
+   ],
+   "buffer_transcription": "キャッシュを使って"
+  },
+  {
+   "t": 15.97,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って",
+     "start": "0:00:00.00",
+     "end": "0:00:14.86"
+    }
+   ],
+   "buffer_transcription": "負荷を減る"
+  },
+  {
+   "t": 16.26,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って",
+     "start": "0:00:00.00",
+     "end": "0:00:14.86"
+    }
+   ],
+   "buffer_transcription": "フカを減らします。"
+  },
+  {
+   "t": 16.56,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って",
+     "start": "0:00:00.00",
+     "end": "0:00:14.86"
+    }
+   ],
+   "buffer_transcription": "負荷を減らします。"
+  },
+  {
+   "t": 16.8,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って負荷を減らします。",
+     "start": "0:00:00.00",
+     "end": "0:00:15.68"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 17.91,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って負荷を減らします。",
+     "start": "0:00:00.00",
+     "end": "0:00:15.68"
+    }
+   ],
+   "buffer_transcription": "それでも"
+  },
+  {
+   "t": 18.26,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って負荷を減らします。",
+     "start": "0:00:00.00",
+     "end": "0:00:15.68"
+    }
+   ],
+   "buffer_transcription": " それでも足りない場合は、"
+  },
+  {
+   "t": 18.55,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って負荷を減らします。 それでも足りない場合",
+     "start": "0:00:00.00",
+     "end": "0:00:18.08"
+    }
+   ],
+   "buffer_transcription": "は"
+  },
+  {
+   "t": 18.91,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って負荷を減らします。 それでも足りない場合は",
+     "start": "0:00:00.00",
+     "end": "0:00:18.22"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 19.61,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って負荷を減らします。 それでも足りない場合は",
+     "start": "0:00:00.00",
+     "end": "0:00:18.22"
+    }
+   ],
+   "buffer_transcription": "データベース"
+  },
+  {
+   "t": 20.0,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って負荷を減らします。 それでも足りない場合はデータベース",
+     "start": "0:00:00.00",
+     "end": "0:00:19.38"
+    }
+   ],
+   "buffer_transcription": "をぶっ"
+  },
+  {
+   "t": 20.41,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って負荷を減らします。 それでも足りない場合はデータベースを",
+     "start": "0:00:00.00",
+     "end": "0:00:19.46"
+    }
+   ],
+   "buffer_transcription": "分割"
+  },
+  {
+   "t": 20.81,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って負荷を減らします。 それでも足りない場合はデータベースを分割",
+     "start": "0:00:00.00",
+     "end": "0:00:19.82"
+    }
+   ],
+   "buffer_transcription": "して"
+  },
+  {
+   "t": 21.22,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って負荷を減らします。 それでも足りない場合はデータベースを分割して",
+     "start": "0:00:00.00",
+     "end": "0:00:20.14"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 21.76,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って負荷を減らします。 それでも足りない場合はデータベースを分割して",
+     "start": "0:00:00.00",
+     "end": "0:00:20.14"
+    }
+   ],
+   "buffer_transcription": "数の"
+  },
+  {
+   "t": 22.17,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って負荷を減らします。 それでも足りない場合はデータベースを分割して数の",
+     "start": "0:00:00.00",
+     "end": "0:00:21.24"
+    }
+   ],
+   "buffer_transcription": "サーバーに"
+  },
+  {
+   "t": 22.64,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って負荷を減らします。 それでも足りない場合はデータベースを分割して数のサーバーに",
+     "start": "0:00:00.00",
+     "end": "0:00:21.78"
+    }
+   ],
+   "buffer_transcription": "分けて"
+  },
+  {
+   "t": 23.14,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って負荷を減らします。 それでも足りない場合はデータベースを分割して数のサーバーに分けて",
+     "start": "0:00:00.00",
+     "end": "0:00:22.14"
+    }
+   ],
+   "buffer_transcription": "保存し"
+  },
+  {
+   "t": 23.58,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って負荷を減らします。 それでも足りない場合はデータベースを分割して数のサーバーに分けて保存",
+     "start": "0:00:00.00",
+     "end": "0:00:22.50"
+    }
+   ],
+   "buffer_transcription": "します。"
+  },
+  {
+   "t": 24.06,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って負荷を減らします。 それでも足りない場合はデータベースを分割して数のサーバーに分けて保存します。",
+     "start": "0:00:00.00",
+     "end": "0:00:22.74"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 25.73,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って負荷を減らします。 それでも足りない場合はデータベースを分割して数のサーバーに分けて保存します。",
+     "start": "0:00:00.00",
+     "end": "0:00:22.74"
+    }
+   ],
+   "buffer_transcription": "これをシャーディングという"
+  },
+  {
+   "t": 26.06,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って負荷を減らします。 それでも足りない場合はデータベースを分割して数のサーバーに分けて保存します。これをシャーディング",
+     "start": "0:00:00.00",
+     "end": "0:00:24.80"
+    }
+   ],
+   "buffer_transcription": "と呼びます。"
+  },
+  {
+   "t": 26.41,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": "今日はシステムセ計について話し まずロードバランサーとは何かというとたくさんのサーバーにリクエストを振り分ける装置のことです。次にデータベースが重くなった時はキャッシュを使って負荷を減らします。 それでも足りない場合はデータベースを分割して数のサーバーに分けて保存します。これをシャーディングと呼びます。",
+     "start": "0:00:00.00",
+     "end": "0:00:25.40"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 26.47,
+   "type": "ready_to_stop"
+  }
+ ]
+}

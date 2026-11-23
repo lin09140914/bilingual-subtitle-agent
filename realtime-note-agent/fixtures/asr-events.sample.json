@@ -1,0 +1,17 @@
+{
+  "_comment": "MockSttProvider 重播用。含 partial→final、重複行、幻覺行、靜音標記、斷線與恢復。預期通過 guardrail 的 final 共 3 句。",
+  "events": [
+    { "atMs": 200, "result": { "segmentId": "s0", "text": "Hello every", "lang": "en", "final": false, "tStartMs": 0, "tEndMs": 600 } },
+    { "atMs": 400, "result": { "segmentId": "s0", "text": "Hello everyone and welcome", "lang": "en", "final": false, "tStartMs": 0, "tEndMs": 1300 } },
+    { "atMs": 700, "result": { "segmentId": "s0", "text": "Hello everyone and welcome.", "lang": "en", "final": true, "tStartMs": 0, "tEndMs": 1800 } },
+    { "atMs": 800, "result": { "segmentId": "s1", "text": "♪♪", "lang": "en", "final": true, "tStartMs": 1800, "tEndMs": 3000 } },
+    { "atMs": 900, "result": { "segmentId": "s2", "text": "[Music]", "lang": "en", "final": true, "tStartMs": 3000, "tEndMs": 5000 } },
+    { "atMs": 1000, "result": { "segmentId": "s3", "text": "Thanks for watching!", "lang": "en", "final": true, "tStartMs": 5000, "tEndMs": 6000 } },
+    { "atMs": 1100, "result": { "segmentId": "s4", "text": "I I I I I I I I", "lang": "en", "final": true, "tStartMs": 6000, "tEndMs": 7000 } },
+    { "atMs": 1300, "result": { "segmentId": "s5", "text": "Today we talk about smartphones.", "lang": "en", "final": true, "tStartMs": 7000, "tEndMs": 9000 } },
+    { "atMs": 1400, "result": { "segmentId": "s6", "text": "Today we talk about smartphones.", "lang": "en", "final": true, "tStartMs": 9000, "tEndMs": 11000 } },
+    { "atMs": 1500, "state": "degraded", "detail": "連線中斷（模擬）" },
+    { "atMs": 2000, "state": "ready" },
+    { "atMs": 2200, "result": { "segmentId": "s7", "text": "Smartphones are ubiquitous.", "lang": "en", "final": true, "tStartMs": 12000, "tEndMs": 14000 } }
+  ]
+}

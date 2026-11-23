@@ -1,0 +1,386 @@
+{
+ "_comment": "真實 WhisperLiveKit 0.2.26（faster-whisper/localagreement，small，CUDA）對 Windows SAPI 合成語音的回傳；已去除重複與 remaining_time_*。reference 為朗讀原文。",
+ "url": "ws://localhost:8001/asr?language=en&mode=full",
+ "reference": "﻿Hello everyone and welcome back to the channel. Today we are going to talk about how smartphones changed our daily lives. The first iPhone was released in two thousand seven. It really took the industry by storm. Smartphones are ubiquitous. They help us communicate, navigate, and learn new things every single day. Thank you for watching.",
+ "messages": [
+  {
+   "t": 0.0,
+   "status": "no_audio_detected",
+   "lines": [],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 0.61,
+   "status": "active_transcription",
+   "lines": [],
+   "buffer_transcription": " Oh"
+  },
+  {
+   "t": 0.95,
+   "status": "active_transcription",
+   "lines": [],
+   "buffer_transcription": " Hello, everyone."
+  },
+  {
+   "t": 1.27,
+   "status": "active_transcription",
+   "lines": [],
+   "buffer_transcription": " Hello everyone."
+  },
+  {
+   "t": 1.61,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello",
+     "start": "0:00:00.00",
+     "end": "0:00:00.38"
+    }
+   ],
+   "buffer_transcription": " everyone and well"
+  },
+  {
+   "t": 1.97,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and",
+     "start": "0:00:00.00",
+     "end": "0:00:01.10"
+    }
+   ],
+   "buffer_transcription": " welcome"
+  },
+  {
+   "t": 2.36,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome",
+     "start": "0:00:00.00",
+     "end": "0:00:01.38"
+    }
+   ],
+   "buffer_transcription": " back to the"
+  },
+  {
+   "t": 2.7,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the",
+     "start": "0:00:00.00",
+     "end": "0:00:02.04"
+    }
+   ],
+   "buffer_transcription": " channel"
+  },
+  {
+   "t": 3.11,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the",
+     "start": "0:00:00.00",
+     "end": "0:00:02.04"
+    }
+   ],
+   "buffer_transcription": " channel."
+  },
+  {
+   "t": 3.47,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel.",
+     "start": "0:00:00.00",
+     "end": "0:00:02.36"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 4.47,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel.",
+     "start": "0:00:00.00",
+     "end": "0:00:02.36"
+    }
+   ],
+   "buffer_transcription": " today we"
+  },
+  {
+   "t": 4.86,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel.",
+     "start": "0:00:00.00",
+     "end": "0:00:02.36"
+    }
+   ],
+   "buffer_transcription": " Today we are going"
+  },
+  {
+   "t": 5.38,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel. Today we are going",
+     "start": "0:00:00.00",
+     "end": "0:00:04.46"
+    }
+   ],
+   "buffer_transcription": " to talk"
+  },
+  {
+   "t": 5.97,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel. Today we are going to talk",
+     "start": "0:00:00.00",
+     "end": "0:00:04.94"
+    }
+   ],
+   "buffer_transcription": " about how"
+  },
+  {
+   "t": 6.58,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel. Today we are going to talk about how",
+     "start": "0:00:00.00",
+     "end": "0:00:05.48"
+    }
+   ],
+   "buffer_transcription": " smart"
+  },
+  {
+   "t": 7.2,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel. Today we are going to talk about how",
+     "start": "0:00:00.00",
+     "end": "0:00:05.48"
+    }
+   ],
+   "buffer_transcription": " smartphones change."
+  },
+  {
+   "t": 7.86,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel. Today we are going to talk about how smartphones",
+     "start": "0:00:00.00",
+     "end": "0:00:06.08"
+    }
+   ],
+   "buffer_transcription": " changed our day."
+  },
+  {
+   "t": 8.41,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel. Today we are going to talk about how smartphones changed our",
+     "start": "0:00:00.00",
+     "end": "0:00:07.00"
+    }
+   ],
+   "buffer_transcription": " daily lives."
+  },
+  {
+   "t": 9.02,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel. Today we are going to talk about how smartphones changed our daily lives.",
+     "start": "0:00:00.00",
+     "end": "0:00:07.72"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 10.44,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel. Today we are going to talk about how smartphones changed our daily lives.",
+     "start": "0:00:00.00",
+     "end": "0:00:07.72"
+    }
+   ],
+   "buffer_transcription": " The first iPhone..."
+  },
+  {
+   "t": 21.0,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel. Today we are going to talk about how smartphones changed our daily lives. The first",
+     "start": "0:00:00.00",
+     "end": "0:00:09.28"
+    }
+   ],
+   "buffer_transcription": " iPhone was released in"
+  },
+  {
+   "t": 21.7,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel. Today we are going to talk about how smartphones changed our daily lives. The first iPhone was released in",
+     "start": "0:00:00.00",
+     "end": "0:00:10.66"
+    }
+   ],
+   "buffer_transcription": " 2007."
+  },
+  {
+   "t": 22.47,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel. Today we are going to talk about how smartphones changed our daily lives. The first iPhone was released in 2007.",
+     "start": "0:00:00.00",
+     "end": "0:00:11.62"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 23.41,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel. Today we are going to talk about how smartphones changed our daily lives. The first iPhone was released in 2007.",
+     "start": "0:00:00.00",
+     "end": "0:00:11.62"
+    }
+   ],
+   "buffer_transcription": " It really took the industry by storm."
+  },
+  {
+   "t": 23.88,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel. Today we are going to talk about how smartphones changed our daily lives. The first iPhone was released in 2007. It really took the industry by storm.",
+     "start": "0:00:00.00",
+     "end": "0:00:14.78"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 24.45,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel. Today we are going to talk about how smartphones changed our daily lives. The first iPhone was released in 2007. It really took the industry by storm.",
+     "start": "0:00:00.00",
+     "end": "0:00:14.78"
+    }
+   ],
+   "buffer_transcription": " Smartphones are ubiquitous."
+  },
+  {
+   "t": 25.08,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel. Today we are going to talk about how smartphones changed our daily lives. The first iPhone was released in 2007. It really took the industry by storm. Smartphones are ubiquitous.",
+     "start": "0:00:00.00",
+     "end": "0:00:17.62"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 25.8,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel. Today we are going to talk about how smartphones changed our daily lives. The first iPhone was released in 2007. It really took the industry by storm. Smartphones are ubiquitous.",
+     "start": "0:00:00.00",
+     "end": "0:00:17.62"
+    }
+   ],
+   "buffer_transcription": " They help us communicate, navigate and learn new things every single day."
+  },
+  {
+   "t": 26.38,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel. Today we are going to talk about how smartphones changed our daily lives. The first iPhone was released in 2007. It really took the industry by storm. Smartphones are ubiquitous. They help us communicate, navigate and learn new things every single day.",
+     "start": "0:00:00.00",
+     "end": "0:00:23.00"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 27.09,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel. Today we are going to talk about how smartphones changed our daily lives. The first iPhone was released in 2007. It really took the industry by storm. Smartphones are ubiquitous. They help us communicate, navigate and learn new things every single day.",
+     "start": "0:00:00.00",
+     "end": "0:00:23.00"
+    }
+   ],
+   "buffer_transcription": " Thank you for watching."
+  },
+  {
+   "t": 27.75,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Hello everyone and welcome back to the channel. Today we are going to talk about how smartphones changed our daily lives. The first iPhone was released in 2007. It really took the industry by storm. Smartphones are ubiquitous. They help us communicate, navigate and learn new things every single day. Thank you for watching.",
+     "start": "0:00:00.00",
+     "end": "0:00:25.06"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 27.81,
+   "type": "ready_to_stop"
+  }
+ ]
+}

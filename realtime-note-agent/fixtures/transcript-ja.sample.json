@@ -1,0 +1,10 @@
+{
+  "_comment": "筆記 Agent 測試用逐字稿（日文）。translations 為人工撰寫的繁中。",
+  "session": { "id": "sess-ja", "url": "https://example.com/video/42", "title": "日本語の勉強", "startedAt": 1763000000000, "sourceLang": "ja", "targetLang": "zh" },
+  "segments": [
+    { "id": "j1", "tStartMs": 0, "tEndMs": 3000, "text": "今日はスマートフォンの歴史についてお話しします。", "lang": "ja", "translations": { "zh": "今天來談談智慧型手機的歷史。" } },
+    { "id": "j2", "tStartMs": 3500, "tEndMs": 8000, "text": "この技術は私たちの生活を大きく変えました。", "lang": "ja", "translations": { "zh": "這項技術大幅改變了我們的生活。" } },
+    { "id": "j3", "tStartMs": 8500, "tEndMs": 13000, "text": "便利さと引き換えに、集中力が下がったと言われています。", "lang": "ja", "translations": { "zh": "據說以便利為代價，專注力下降了。" } },
+    { "id": "j4", "tStartMs": 13500, "tEndMs": 15000, "text": "それでは始めましょう。", "lang": "ja", "translations": { "zh": "那麼我們開始吧。" } }
+  ]
+}

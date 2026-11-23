@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.venv/
+.env
+.env.*
+*.key
+*.pem
+tools/whisper-server/.venv/
+tools/whisper-server/models/
+fixtures/*.local.*
+
+# 使用者自備的日文評測片段（可能有著作權，不提交）
+fixtures/ja-eval/*
+!fixtures/ja-eval/README.md

@@ -1,0 +1,304 @@
+{
+ "_comment": "真實 WhisperLiveKit 0.2.26（faster-whisper/localagreement，small，CUDA）對 Windows SAPI 合成語音的回傳；已去除重複與 remaining_time_*。reference 為朗讀原文。",
+ "url": "ws://localhost:8001/asr?language=en&mode=full",
+ "reference": "Welcome to the first part of the lesson. We will learn three new words today. Now this is the second part. Please listen carefully and repeat after me.",
+ "messages": [
+  {
+   "t": 0.0,
+   "status": "no_audio_detected",
+   "lines": [],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 0.44,
+   "status": "active_transcription",
+   "lines": [],
+   "buffer_transcription": " Well,"
+  },
+  {
+   "t": 0.73,
+   "status": "active_transcription",
+   "lines": [],
+   "buffer_transcription": " Welcome"
+  },
+  {
+   "t": 1.0,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Welcome",
+     "start": "0:00:00.00",
+     "end": "0:00:00.34"
+    }
+   ],
+   "buffer_transcription": " to the"
+  },
+  {
+   "t": 1.34,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Welcome to the",
+     "start": "0:00:00.00",
+     "end": "0:00:00.72"
+    }
+   ],
+   "buffer_transcription": " first"
+  },
+  {
+   "t": 1.76,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Welcome to the first",
+     "start": "0:00:00.00",
+     "end": "0:00:00.96"
+    }
+   ],
+   "buffer_transcription": " part."
+  },
+  {
+   "t": 2.16,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Welcome to the first",
+     "start": "0:00:00.00",
+     "end": "0:00:00.96"
+    }
+   ],
+   "buffer_transcription": " part of the lecture."
+  },
+  {
+   "t": 2.55,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Welcome to the first part of the",
+     "start": "0:00:00.00",
+     "end": "0:00:01.64"
+    }
+   ],
+   "buffer_transcription": " lesson."
+  },
+  {
+   "t": 3.01,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Welcome to the first part of the lesson.",
+     "start": "0:00:00.00",
+     "end": "0:00:01.92"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 3.81,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Welcome to the first part of the lesson.",
+     "start": "0:00:00.00",
+     "end": "0:00:01.92"
+    }
+   ],
+   "buffer_transcription": " we will"
+  },
+  {
+   "t": 4.25,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Welcome to the first part of the lesson.",
+     "start": "0:00:00.00",
+     "end": "0:00:01.92"
+    }
+   ],
+   "buffer_transcription": " We will learn through"
+  },
+  {
+   "t": 4.76,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Welcome to the first part of the lesson. We will learn",
+     "start": "0:00:00.00",
+     "end": "0:00:03.62"
+    }
+   ],
+   "buffer_transcription": " three new words."
+  },
+  {
+   "t": 5.26,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Welcome to the first part of the lesson. We will learn three new",
+     "start": "0:00:00.00",
+     "end": "0:00:04.14"
+    }
+   ],
+   "buffer_transcription": " words today."
+  },
+  {
+   "t": 5.78,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Welcome to the first part of the lesson. We will learn three new words today.",
+     "start": "0:00:00.00",
+     "end": "0:00:04.80"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 13.73,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Welcome to the first part of the lesson. We will learn three new words today.",
+     "start": "0:00:00.00",
+     "end": "0:00:04.80"
+    },
+    {
+     "speaker": -2,
+     "text": "",
+     "start": "0:00:05.10",
+     "end": "0:00:13.73"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 20.11,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Welcome to the first part of the lesson. We will learn three new words today.",
+     "start": "0:00:00.00",
+     "end": "0:00:04.80"
+    },
+    {
+     "speaker": -2,
+     "text": "",
+     "start": "0:00:05.10",
+     "end": "0:00:13.73"
+    }
+   ],
+   "buffer_transcription": " © BF-WATCH TV 2021"
+  },
+  {
+   "t": 20.44,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Welcome to the first part of the lesson. We will learn three new words today.",
+     "start": "0:00:00.00",
+     "end": "0:00:04.80"
+    },
+    {
+     "speaker": -2,
+     "text": "",
+     "start": "0:00:05.10",
+     "end": "0:00:13.73"
+    }
+   ],
+   "buffer_transcription": " Now this is the second part."
+  },
+  {
+   "t": 20.81,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Welcome to the first part of the lesson. We will learn three new words today.",
+     "start": "0:00:00.00",
+     "end": "0:00:04.80"
+    },
+    {
+     "speaker": -2,
+     "text": "",
+     "start": "0:00:05.10",
+     "end": "0:00:13.73"
+    },
+    {
+     "speaker": 1,
+     "text": " Now this is the second part.",
+     "start": "0:00:13.43",
+     "end": "0:00:14.85"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 21.38,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Welcome to the first part of the lesson. We will learn three new words today.",
+     "start": "0:00:00.00",
+     "end": "0:00:04.80"
+    },
+    {
+     "speaker": -2,
+     "text": "",
+     "start": "0:00:05.10",
+     "end": "0:00:13.73"
+    },
+    {
+     "speaker": 1,
+     "text": " Now this is the second part.",
+     "start": "0:00:13.43",
+     "end": "0:00:14.85"
+    }
+   ],
+   "buffer_transcription": " Please listen carefully and repeat after me."
+  },
+  {
+   "t": 21.8,
+   "status": "active_transcription",
+   "lines": [
+    {
+     "speaker": 1,
+     "text": " Welcome to the first part of the lesson. We will learn three new words today.",
+     "start": "0:00:00.00",
+     "end": "0:00:04.80"
+    },
+    {
+     "speaker": -2,
+     "text": "",
+     "start": "0:00:05.10",
+     "end": "0:00:13.73"
+    },
+    {
+     "speaker": 1,
+     "text": " Now this is the second part. Please listen carefully and repeat after me.",
+     "start": "0:00:13.43",
+     "end": "0:00:18.37"
+    }
+   ],
+   "buffer_transcription": ""
+  },
+  {
+   "t": 21.86,
+   "type": "ready_to_stop"
+  }
+ ]
+}
