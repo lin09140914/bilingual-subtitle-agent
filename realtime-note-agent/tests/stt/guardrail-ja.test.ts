@@ -1,4 +1,4 @@
-// 日文幻覺：2026-11-16 以使用者提供的片段做串流實測時，small 與 large-v3 都在喘息處吐出「ご視聴…」
+// 日文幻覺：2026-11-16 以使用者提供的片段做串流實測時，small 與 large-v3 都在非語音處吐出「ご視聴…」
 import { describe, expect, it } from 'vitest';
 import { SttGuardrail } from '../../src/stt/guardrail';
 import type { AsrResult } from '../../src/shared/types';

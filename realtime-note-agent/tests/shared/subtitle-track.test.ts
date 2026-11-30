@@ -36,7 +36,7 @@ describe('buildCues', () => {
     expect(cues[0]?.endSec).toBeGreaterThan(cues[0]?.startSec ?? 0);
   });
 
-  it('起訖超過上限（辨識起點在長喘息處偏早）：以結尾為準，只取最後 CUE_MAX_SEC 秒', () => {
+  it('起訖超過上限（辨識起點在長停頓處偏早）：以結尾為準，只取最後 CUE_MAX_SEC 秒', () => {
     const cues = buildCues([seg('a', 22, 64, 'よくないとか言って')], (ms) => ms / 1000, 'zh');
     expect(cues[0]).toMatchObject({ startSec: 64 - CUE_MAX_SEC, endSec: 64 });
   });

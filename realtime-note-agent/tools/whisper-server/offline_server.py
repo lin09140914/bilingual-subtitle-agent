@@ -4,7 +4,7 @@
 整段解碼（含語音偵測與較大的模型），以 NDJSON 一行一行串流回傳句子與進度。
 
 為什麼不用 WhisperLiveKit 串流：2026-11-16 的實測中，同一批日文片段離線解碼比串流準，
-且串流在喘息處會產生大量幻覺、確定文字落後數秒到十幾秒（見 docs/decisions.md）。
+且串流在非語音處會產生大量幻覺、確定文字落後數秒到十幾秒（見 docs/decisions.md）。
 
 用法（在 tools/whisper-server 下）：
   .\\start-offline.ps1                       # 預設 large-v3、8002 埠
@@ -96,7 +96,7 @@ def build_app(model_name: str, compute: str, unload_after_s: float):
                         language=None if language == "auto" else language,
                         beam_size=5,
                         condition_on_previous_text=False,  # 避免幻覺與重複向後傳染
-                        # 逐字時間戳：段落的起訖改取第一個字／最後一個字，避免把前面的喘息／靜音算進這一句
+                        # 逐字時間戳：段落的起訖改取第一個字／最後一個字，避免把前面的非語音／靜音算進這一句
                         # （實測一句話的區間曾是 18.7–64 秒，實際說話在 60 秒附近）
                         word_timestamps=True,
                         vad_filter=True,

@@ -19,7 +19,7 @@ export type OverlayCmd =
   | { target: 'overlay'; cmd: 'TRACK'; sessionId: string; cues: Cue[] }
   | { target: 'overlay'; cmd: 'CLEAR' };
 
-/** 單條字幕最長顯示秒數：辨識時間戳在長喘息處起點會偏早，超過就以「結尾」為準往前取這麼長 */
+/** 單條字幕最長顯示秒數：辨識時間戳在長停頓處起點會偏早，超過就以「結尾」為準往前取這麼長 */
 export const CUE_MAX_SEC = 8;
 /** 單條字幕最短顯示秒數（太短來不及讀） */
 export const CUE_MIN_SEC = 1.2;
@@ -27,7 +27,7 @@ export const CUE_MIN_SEC = 1.2;
 /**
  * 句子 → 字幕軌。
  * - 起訖用 `videoTimeAt` 換成影片時間；換不出來（沒有影片時鐘）的句子略過。
- * - 起訖時間差超過 CUE_MAX_SEC：以結尾為準，只取最後 CUE_MAX_SEC 秒（離線辨識的起點在長喘息處會偏早）。
+ * - 起訖時間差超過 CUE_MAX_SEC：以結尾為準，只取最後 CUE_MAX_SEC 秒（離線辨識的起點在長停頓處會偏早）。
  * - 太短的延長到 CUE_MIN_SEC；下一條開始前一定結束（不重疊）。
  */
 export function buildCues(

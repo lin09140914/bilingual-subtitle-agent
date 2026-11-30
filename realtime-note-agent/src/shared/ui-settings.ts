@@ -17,7 +17,7 @@ export interface UiSettings {
 export const DEFAULT_UI_SETTINGS: UiSettings = { mode: 'realtime', sourceLang: 'auto', targetLang: 'zh', subtitles: true };
 
 export const MODE_OPTIONS: ReadonlyArray<{ value: CaptureMode; label: string; available: boolean; hint: string }> = [
-  { value: 'realtime', label: '即時（邊看邊翻）', available: true, hint: '字幕即時出現；日文喘息聲多時可能延遲或誤辨' },
+  { value: 'realtime', label: '即時（邊看邊翻）', available: true, hint: '字幕即時出現；日文背景雜音多時可能延遲或誤辨' },
   { value: 'record', label: '先錄後處理', available: true, hint: '邊看邊錄音，按「停止」後才辨識與翻譯（較準，日文建議）。需先執行 start-offline.ps1' },
 ];
 
