@@ -4,19 +4,14 @@ import { runNotesAgent } from '../agent/pipeline';
 import { getTabStreamId } from '../audio/tab-capture-bg';
 import type { OffscreenReply } from '../offscreen/internal-messages';
 import { createLlmProvider, type LlmConfig } from '../llm/factory';
-import {
-  GEMINI_LIVE_DEFAULT_MODEL,
-  GEMINI_TRANSLATE_DEFAULT_MODEL,
-  LOCAL_WHISPER_URL,
-  OFFLINE_WHISPER_URL,
-  OLLAMA_DEFAULT_MODEL,
-  OLLAMA_URL,
-} from '../shared/constants';
+import { llmConfigFromStorage } from '../llm/settings';
+import { GEMINI_LIVE_DEFAULT_MODEL, LOCAL_WHISPER_URL, OFFLINE_WHISPER_URL } from '../shared/constants';
 import { TranslationPipeline } from '../translate/pipeline';
 import type { Lang, SourceLang } from '../shared/types';
 import type { STTProvider } from '../shared/stt';
 import { normalizeUiSettings } from '../shared/ui-settings';
 import { Orchestrator, type OrchestratorDeps } from './orchestrator';
+import { sendToTab } from './tab-messaging';
 import { handleHistoryCmd, isHistoryCmd } from './history-handler';
 import { IndexedDbHistoryStore } from '../history/store';
 import { handlePopupCmd, isPopupCmd } from './popup-handler';
@@ -101,12 +96,12 @@ const deps: OrchestratorDeps = {
   },
 
   sendOverlay(tabId, cmd) {
-    chrome.tabs.sendMessage(tabId, cmd).catch(() => undefined);
+    void sendToTab(chrome.tabs, tabId, cmd);
   },
 
   async stopVideoClock(tabId) {
     // 沒有注入過（非影片頁）時沒有接收端，會丟「Receiving end does not exist」，忽略即可
-    await chrome.tabs.sendMessage(tabId, { target: 'video-clock', cmd: 'STOP' }).catch(() => undefined);
+    await sendToTab(chrome.tabs, tabId, { target: 'video-clock', cmd: 'STOP' });
   },
 
   async getTab(tabId) {
@@ -127,13 +122,7 @@ const deps: OrchestratorDeps = {
         geminiApiKey: '',
         geminiModel: GEMINI_LIVE_DEFAULT_MODEL,
       },
-      llm: {
-        provider: 'ollama',
-        ollamaUrl: OLLAMA_URL,
-        ollamaModel: OLLAMA_DEFAULT_MODEL,
-        geminiApiKey: '',
-        geminiModel: GEMINI_TRANSLATE_DEFAULT_MODEL,
-      } as LlmConfig | null,
+      llm: llmConfigFromStorage({}),
     };
     // 設定讀不到不應該讓擷取失敗：退回預設值並留下明確的警告
     try {
@@ -182,16 +171,7 @@ const deps: OrchestratorDeps = {
           geminiApiKey: s.geminiApiKey ?? '',
           geminiModel: s.geminiModel ?? defaults.sttSettings.geminiModel,
         },
-        llm:
-          s.llmProvider === 'off'
-            ? null
-            : ({
-                provider: s.llmProvider ?? 'ollama',
-                ollamaUrl: s.ollamaUrl ?? OLLAMA_URL,
-                ollamaModel: s.ollamaModel ?? OLLAMA_DEFAULT_MODEL,
-                geminiApiKey: s.geminiApiKey ?? '',
-                geminiModel: s.geminiTranslateModel ?? GEMINI_TRANSLATE_DEFAULT_MODEL,
-              } as LlmConfig),
+        llm: llmConfigFromStorage(s),
       };
     } catch (e) {
       console.warn('[note-agent] 讀取設定失敗，改用預設設定：', e instanceof Error ? e.message : e);
@@ -218,7 +198,7 @@ const deps: OrchestratorDeps = {
 
   broadcast(tabId, msg) {
     // 給該分頁的 content script（覆蓋層）與 popup / side panel；沒有接收端時會 reject，忽略即可
-    chrome.tabs.sendMessage(tabId, msg).catch(() => undefined);
+    void sendToTab(chrome.tabs, tabId, msg); // tabId 可能是 -1（service worker 重啟後 / 歷史紀錄的筆記）
     chrome.runtime.sendMessage(msg).catch(() => undefined);
   },
 

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>筆記中心</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --fg: #1f1f1f;
+        --muted: #5f6368;
+        --border: #dadce0;
+        --accent: #1a73e8;
+        --accent-fg: #ffffff;
+        --danger: #c5221f;
+        --ok: #188038;
+        --warn-bg: #fef7e0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #202124;
+          --fg: #e8eaed;
+          --muted: #9aa0a6;
+          --border: #5f6368;
+          --accent: #8ab4f8;
+          --accent-fg: #202124;
+          --danger: #f28b82;
+          --ok: #81c995;
+          --warn-bg: #3c3320;
+        }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0 auto; max-width: 640px; padding: 24px 16px 48px; background: var(--bg); color: var(--fg); font: 15px/1.6 system-ui, 'Noto Sans TC', sans-serif; }
+      h1 { margin: 0 0 16px; font-size: 20px; }
+      section { border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+      h2 { margin: 0 0 8px; font-size: 16px; }
+      p.hint { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+      label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+      select { width: 100%; padding: 7px 8px; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 12px; }
+      button { padding: 8px 14px; font: inherit; font-weight: 600; color: var(--accent-fg); background: var(--accent); border: 0; border-radius: 6px; cursor: pointer; margin-right: 8px; }
+      button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--border); }
+      button:disabled { opacity: 0.5; cursor: default; }
+      .status { min-height: 22px; margin: 10px 0 0; font-size: 13px; color: var(--muted); white-space: pre-line; }
+      .status.error { color: var(--danger); }
+      .status.ok { color: var(--ok); }
+      #folderName { font-weight: 600; overflow-wrap: anywhere; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <h1>筆記中心</h1>
+
+    <section aria-labelledby="h-level">
+      <h2 id="h-level">1. 我的程度</h2>
+      <p class="hint">筆記只收「等於或高於」你程度的詞。選比較低的等級會列出更多詞。改了就自動儲存。</p>
+      <label for="level-en">英文</label>
+      <select id="level-en"></select>
+      <label for="level-ja">日文</label>
+      <select id="level-ja"></select>
+      <label for="level-zh">中文（以 CEFR 難度估算）</label>
+      <select id="level-zh"></select>
+    </section>
+
+    <section aria-labelledby="h-folder">
+      <h2 id="h-folder">2. 筆記資料夾</h2>
+      <p class="hint">可以選 Obsidian vault 裡的一個資料夾（例如新建一個「語言筆記」）。會在裡面建立「筆記」「單字」和「單字表.md」。不選的話，筆記只會下載成單一檔案，詞彙互連和單字表不會建立。</p>
+      <p>目前：<span id="folderName">尚未選擇</span></p>
+      <button id="pick" type="button">選擇資料夾</button>
+      <button id="forget" type="button" class="secondary" hidden>改為只下載</button>
+      <button id="sync" type="button" class="secondary" hidden>同步單字表</button>
+      <p id="folderStatus" class="status" role="status"></p>
+    </section>
+
+    <section aria-labelledby="h-gen">
+      <h2 id="h-gen">3. 產生筆記</h2>
+      <label for="record">擷取紀錄（新的在前）</label>
+      <select id="record"></select>
+      <div id="modelRow" hidden>
+        <label for="model">本機模型（qwen3.5:9b 品質較好但慢，一段影片可能要數分鐘；4b 快但日文解說常有錯）</label>
+        <select id="model"></select>
+      </div>
+      <button id="go" type="button">產生筆記</button>
+      <p id="genStatus" class="status" role="status"></p>
+    </section>
+
+    <script type="module" src="/src/notes/index.ts"></script>
+  </body>
+</html>

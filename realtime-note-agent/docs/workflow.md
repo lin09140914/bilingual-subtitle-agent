@@ -38,6 +38,38 @@ flowchart TD
 | 合併重複 | `mergeDuplicates`（`pipeline.ts`） | 同種類、同一個詞（正規化後）只留最早出現的一筆 |
 | **Tool** `export_markdown` | `exportMarkdown`、`timeLink`（`markdown.ts`） | Obsidian 相容的 Markdown。YouTube 網址產生 `&t=42s` 回跳連結；其他網站只顯示 `[mm:ss]` 純文字，不產生壞連結；沒有影片時間就不加時間。內容中的 Markdown 特殊字元一律跳脫 |
 
+## 筆記中心：延伸內容與寫入資料夾
+
+筆記中心（`notes.html`，`src/notes/`）在上面的流程前後多了三步；Console 的 `requestNotes` 不含這三步。
+
+```mermaid
+flowchart TD
+  S["Tool：syncStatuses<br/>讀回使用者在詞彙筆記改的 status"] --> W["筆記 Agent（上圖：清洗 → 抽取 → 驗證 → 過濾 → 剔除已掌握 → 合併）"]
+  W --> E["Tool：enrich_notes<br/>只替「第一次收錄」的詞生成：怎麼用、例句、對話"]
+  E --> V["Tool：save_to_vault<br/>本次筆記 + 詞彙筆記 + 單字表.md"]
+```
+
+| 步驟 | 函式 | 做什麼 |
+|---|---|---|
+| 程度（Knowledge 的使用者端） | `loadLevels`（`agent/level-settings.ts`） | 每種語言分開設定；只在筆記中心設定（不常變動，不放 popup），預設英文 B1、日文 N3 |
+| `syncStatuses` | `vault/save.ts` | 詞彙筆記 frontmatter 的 `status: known` → 標記已掌握；改回 `learning` → 取消。只依「狀態變化」動作 |
+| **Tool** `enrich_notes` | `enrichItems`（`agent/enrich.ts`） | 每批 3 個詞。Guardrail：JSON 結構驗證、重試 ≤2、單批失敗只讓那幾個詞少了延伸內容；例句與對話必須真的用到該詞；簡體中文先重試；LLM 連不上時停止後續批次但保留筆記 |
+| **Tool** `save_to_vault` | `saveToVault`（`vault/save.ts`、`render.ts`） | 見下 |
+
+### 資料夾結構
+
+```
+<使用者選的資料夾>/
+  筆記/2026-11-30 影片標題.md     新詞摘要（連到詞彙筆記）＋「之前學過（本次又出現）」只放連結
+  單字/en/bottleneck.md           一個詞一則：意思、怎麼用、例句、對話、每次出現的原句（連回該次筆記）
+  單字/ja/集中力.md
+  單字表.md                       所有收錄的詞（學習中依語言分表、已掌握另列）
+```
+
+- **不重複**：詞以「語言 + 正規化後的詞」辨識（`knownKey`）。以前收錄過的詞不再生成、不再列內容，只放連結，原句追加到它的詞彙筆記。同一次擷取重新產生不算重複。
+- **詞彙庫**（`vault/lexicon.ts`，IndexedDB `note-agent-lexicon`）是連結與單字表的依據。
+- **不破壞使用者內容**：程式只改 `<!-- agent:start -->…<!-- agent:end -->` 區塊；區塊外與 frontmatter 保留；資料夾裡同名但不是詞彙筆記的檔案不覆蓋（改用加序號的檔名）；任何以點開頭的路徑（`.obsidian/` 等）一律拒絕。
+
 ## Knowledge：程度標準
 
 `levels.ts`：CEFR（A1–C2）與 JLPT（N5–N1）各等級的描述會放進提示詞，讓模型用一致的標準標難度；`filterByLevel` 用同一份順序做過濾。日文用 JLPT，其他語言用 CEFR。兩把尺的對應（B1 ≈ N3 等）是常見的粗略說法，不是官方對照。

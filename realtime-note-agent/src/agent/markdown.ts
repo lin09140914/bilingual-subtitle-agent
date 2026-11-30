@@ -1,6 +1,7 @@
 // Tool：export_markdown —— 輸出 Obsidian 相容的 Markdown（frontmatter + 單字/文法/慣用語）。
 import { formatMmSs } from '../shared/video-clock';
 import type { Lang, Level, NoteItem } from '../shared/types';
+import type { NoteDetail, StudyNote } from './enrich';
 
 export interface MarkdownMeta {
   title: string;
@@ -58,7 +59,22 @@ const SECTIONS: Array<{ kind: NoteItem['kind']; heading: string }> = [
 const pad = (n: number) => String(n).padStart(2, '0');
 export const formatDate = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
-export function exportMarkdown(items: readonly NoteItem[], meta: MarkdownMeta): string {
+/** 延伸內容（AI 生成）的清單行；`indent` 是每行前面的縮排。 */
+export function detailLines(detail: NoteDetail, indent = ''): string[] {
+  const out: string[] = [];
+  if (detail.usage) out.push(`${indent}- 怎麼用：${escapeMd(detail.usage)}`);
+  if (detail.examples.length > 0) {
+    out.push(`${indent}- 例句（AI 生成）`);
+    for (const e of detail.examples) out.push(`${indent}  - ${escapeMd(e.text)} — ${escapeMd(e.zh)}`);
+  }
+  if (detail.dialogue) {
+    out.push(`${indent}- 對話範例（AI 生成）${detail.dialogue.situation ? `：${escapeMd(detail.dialogue.situation)}` : ''}`);
+    for (const l of detail.dialogue.lines) out.push(`${indent}  - **${l.speaker}**：${escapeMd(l.text)}（${escapeMd(l.zh)}）`);
+  }
+  return out;
+}
+
+export function exportMarkdown(items: readonly StudyNote[], meta: MarkdownMeta): string {
   const out: string[] = [
     '---',
     `title: ${yamlString(meta.title || '未命名')}`,
@@ -77,6 +93,7 @@ export function exportMarkdown(items: readonly NoteItem[], meta: MarkdownMeta): 
       out.push(`- **${escapeMd(it.surface)}**${reading} — ${escapeMd(it.meaning_zh)}（${it.level}）  `);
       const link = timeLink(meta.url, it.videoTimeSec);
       out.push(`  > 原句：${escapeMd(it.example)}${link ? ` ${link}` : ''}`);
+      if (it.detail) out.push('', ...detailLines(it.detail, '  '));
     }
   }
   return `${out.join('\n')}\n`;

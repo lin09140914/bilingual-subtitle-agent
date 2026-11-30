@@ -1,10 +1,8 @@
 // popup 的「歷史紀錄」區塊：列出過去的擷取，可載入字幕、匯出 SRT／逐字稿、產生筆記、刪除。
 // 列表與匯出直接讀 IndexedDB（與 service worker 同源）；注入分頁與呼叫 LLM 必須由 service worker 做。
-import { scaleForLang } from '../agent/levels';
 import type { HistoryCmd, HistoryReply } from '../background/history-handler';
 import { formatSrt, formatTranscript, safeFileName } from '../history/export';
 import { IndexedDbHistoryStore, type HistoryEntry } from '../history/store';
-import type { Lang, Level } from '../shared/types';
 
 export interface HistoryUiDeps {
   getTabId(): number | null;
@@ -96,19 +94,9 @@ export function initHistory(deps: HistoryUiDeps): { refresh(): Promise<void> } {
     deps.setMsg('已匯出（看瀏覽器的下載）。', 'ok');
   }
 
+  /** 筆記在「筆記中心」分頁產生：可以寫進使用者的資料夾，關掉 popup 也不會中斷。 */
   async function onNotes(e: HistoryEntry): Promise<void> {
-    const rec = await store.get(e.id);
-    if (!rec) return deps.setMsg('找不到這筆紀錄。', 'error');
-    // 學習的語言：設定非自動就用它，否則取逐字稿中最多的語言；日文用 N3，其他用 B1
-    const counts = new Map<Lang, number>();
-    for (const s of rec.segments) counts.set(s.lang, (counts.get(s.lang) ?? 0) + 1);
-    const lang: Lang = rec.sourceLang !== 'auto' ? rec.sourceLang : ([...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'en');
-    const level: Level = scaleForLang(lang) === 'jlpt' ? 'N3' : 'B1';
-    deps.setMsg(`產生筆記中（程度 ${level}，通常要數十秒，請不要關掉這個視窗）…`);
-    const r = await askBg({ target: 'background', cmd: 'HISTORY_NOTES', id: e.id, level });
-    if (!r.ok || r.kind !== 'notes') return deps.setMsg(r.ok ? '回應格式不對。' : r.error, 'error');
-    download(`${safeFileName(rec.title, rec.id.slice(0, 8))}-筆記.md`, r.markdown, 'text/markdown');
-    deps.setMsg(`筆記完成：${r.items} 項，已匯出。`, 'ok');
+    await chrome.tabs.create({ url: chrome.runtime.getURL(`notes.html?id=${encodeURIComponent(e.id)}`) });
   }
 
   async function onDelete(e: HistoryEntry): Promise<void> {

@@ -192,6 +192,7 @@ async function onGo(): Promise<void> {
 }
 
 $('go').addEventListener('click', () => void onGo());
+$('notesPage').addEventListener('click', () => void chrome.tabs.create({ url: chrome.runtime.getURL('notes.html') }));
 
 // 辨識／翻譯進行中（或啟動中）時定期更新進度；其他時候不輪詢
 async function poll(): Promise<void> {

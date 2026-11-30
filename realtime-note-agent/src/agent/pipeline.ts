@@ -1,10 +1,11 @@
 // 筆記 Agent 的 Workflow（與 docs/workflow.md 一致；每一步都是獨立函式）：
 //   NOTES_REQUEST → 取句子 → Guardrail 1 輸入清洗 → 分塊 → Tool extract_candidates
 //   → Guardrail 2 結構驗證（重試 ≤2 → 降級）→ Tool filter_by_level → Memory lookup_known_words
-//   → 合併重複 → Tool export_markdown → NOTES_READY
+//   → 合併重複 → Tool enrich_notes（選用：怎麼用/例句/對話）→ Tool export_markdown → NOTES_READY
 import type { LLMProvider } from '../shared/llm';
 import type { Lang, Level, NoteItem, Segment, Session } from '../shared/types';
 import { chunkSegments } from './chunk';
+import { enrichItems, type StudyNote } from './enrich';
 import { extractCandidates } from './extract';
 import { filterByLevel } from './filter';
 import { dropKnownWords, normalizeSurface, type KnownWordsStore } from './known-words';
@@ -34,6 +35,14 @@ export interface NotesDeps {
   chunkMaxSegments?: number;
   sleep?: (ms: number) => Promise<void>;
   signal?: AbortSignal;
+  /** 有給才做「怎麼用/例句/對話」這一步 */
+  enrich?: {
+    /** 回傳 true = 這個詞以前就收錄過，不用再生成（筆記裡會改成連結） */
+    isCollected?: (item: NoteItem) => boolean | Promise<boolean>;
+    batchSize?: number;
+  };
+  /** 給 UI 顯示目前階段 */
+  onStage?: (text: string) => void;
 }
 
 export interface NotesReport {
@@ -50,10 +59,12 @@ export interface NotesReport {
   duplicatesMerged: number;
   /** 有區塊被跳過 → 結果不完整 */
   degraded: boolean;
+  /** 延伸內容：成功 / 因為以前收錄過而略過 / 沒拿到合格內容 */
+  enrichment?: { done: number; skipped: number; failed: number; error?: string };
 }
 
 export interface NotesResult {
-  items: NoteItem[];
+  items: StudyNote[];
   markdown: string;
   report: NotesReport;
 }
@@ -134,13 +145,46 @@ export async function runNotesAgent(input: NotesInput, deps: NotesDeps): Promise
   const { merged, removed } = mergeDuplicates(unknown.kept);
   report.duplicatesMerged = removed;
 
+  // Tool：enrich_notes（只替「第一次收錄」的詞生成，省時間也不重複）
+  const items: StudyNote[] = [...merged];
+  if (deps.enrich) {
+    const pending: number[] = [];
+    for (const [i, it] of merged.entries()) {
+      if (!(await deps.enrich.isCollected?.(it))) pending.push(i);
+    }
+    deps.onStage?.(`補充用法、例句與對話（${pending.length} 個詞）…`);
+    const out = await enrichItems(
+      pending.map((i) => merged[i] as NoteItem),
+      {
+        llm: deps.llm,
+        level: input.level,
+        sourceLang,
+        batchSize: deps.enrich.batchSize,
+        maxRetries: deps.maxRetries,
+        sleep: deps.sleep,
+        signal: deps.signal,
+        onProgress: (d, t) => deps.onStage?.(`補充用法、例句與對話：${d}/${t}`),
+      },
+    );
+    pending.forEach((index, k) => {
+      const detail = out.details[k];
+      if (detail) items[index] = { ...(merged[index] as NoteItem), detail };
+    });
+    report.enrichment = {
+      done: pending.length - out.failed,
+      skipped: merged.length - pending.length,
+      failed: out.failed,
+      ...(out.error ? { error: out.error } : {}),
+    };
+  }
+
   // Tool：export_markdown
-  const markdown = exportMarkdown(merged, {
+  const markdown = exportMarkdown(items, {
     title: input.session.title,
     url: input.session.url,
     level: input.level,
     langs: [sourceLang, targetLang],
     created: now(),
   });
-  return { items: merged, markdown, report };
+  return { items, markdown, report };
 }

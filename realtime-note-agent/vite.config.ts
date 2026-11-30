@@ -30,6 +30,7 @@ export default defineConfig({
         background: resolve(import.meta.dirname, 'src/background/index.ts'),
         offscreen: resolve(import.meta.dirname, 'offscreen.html'),
         popup: resolve(import.meta.dirname, 'popup.html'),
+        notes: resolve(import.meta.dirname, 'notes.html'),
         // 由 background 以 chrome.scripting 注入；必須是不含 import 的單一檔案
         'video-clock-reporter': resolve(import.meta.dirname, 'src/overlay/video-clock-reporter.ts'),
         // 同上：字幕覆蓋層，由 background 注入，必須是單一檔案

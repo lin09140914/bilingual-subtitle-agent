@@ -57,6 +57,7 @@
       #msg.error { color: var(--danger); }
       #msg.ok { color: var(--ok); }
       #warn { margin: 0 0 12px; padding: 6px 8px; font-size: 12px; background: var(--warn-bg); border-radius: 6px; }
+      button.secondary { margin-top: 8px; padding: 6px; background: transparent; color: var(--accent); border: 1px solid var(--border); font-weight: 500; }
       [hidden] { display: none !important; }
     </style>
   </head>
@@ -76,6 +77,8 @@
     <p id="warn" hidden></p>
     <button id="go" type="button">開始</button>
     <p id="msg" role="status"></p>
+
+    <button id="notesPage" type="button" class="secondary">開啟筆記中心</button>
 
     <details id="hist">
       <summary>歷史紀錄 <span id="histCount"></span></summary>

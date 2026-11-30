@@ -43,6 +43,11 @@ export const OLLAMA_URL = 'http://localhost:11434';
  * qwen3.5:9b 載入後佔 5.2GB，只剩約 1GB；qwen3.5:4b 約 3.3GB。兩者暖機後翻 3 句皆 < 1 秒。
  */
 export const OLLAMA_DEFAULT_MODEL = 'qwen3.5:4b';
+/**
+ * 筆記（事後產生）預設用較大的模型：實測 4b 的日文用法與例句常有明顯錯誤（教錯「引き換えに」的助詞），
+ * 9b 通順且大致正確，代價是慢很多（3 個詞約 50 秒）。沒安裝時退回 OLLAMA_DEFAULT_MODEL。
+ */
+export const OLLAMA_NOTES_MODEL = 'qwen3.5:9b';
 /** 讓模型常駐，避免閒置後下一句又要重新載入（實測冷啟動 12–16 秒） */
 export const OLLAMA_KEEP_ALIVE = '30m';
 export const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com';
